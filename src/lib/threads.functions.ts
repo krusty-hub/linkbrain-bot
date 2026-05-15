@@ -56,11 +56,7 @@ export const getThreadMessages = createServerFn({ method: "GET" })
       .eq("thread_id", data.threadId)
       .order("created_at", { ascending: true });
     if (error) throw new Error(error.message);
-    return JSON.parse(JSON.stringify(rows ?? [])) as Array<{
-      id: string;
-      role: "user" | "assistant" | "system";
-      parts: unknown[];
-    }>;
+    return JSON.stringify(rows ?? []);
   });
 
 export const listLinks = createServerFn({ method: "GET" })
