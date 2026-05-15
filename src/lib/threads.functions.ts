@@ -56,11 +56,11 @@ export const getThreadMessages = createServerFn({ method: "GET" })
       .eq("thread_id", data.threadId)
       .order("created_at", { ascending: true });
     if (error) throw new Error(error.message);
-    return (rows ?? []).map((r) => ({
-      id: r.id as string,
-      role: r.role as "user" | "assistant" | "system",
-      parts: (r.parts ?? []) as Array<Record<string, unknown>>,
-    }));
+    return JSON.parse(JSON.stringify(rows ?? [])) as Array<{
+      id: string;
+      role: "user" | "assistant" | "system";
+      parts: unknown[];
+    }>;
   });
 
 export const listLinks = createServerFn({ method: "GET" })
