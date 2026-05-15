@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import type { UIMessage } from "ai";
 
 export const listThreads = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -57,11 +56,7 @@ export const getThreadMessages = createServerFn({ method: "GET" })
       .eq("thread_id", data.threadId)
       .order("created_at", { ascending: true });
     if (error) throw new Error(error.message);
-    return (rows ?? []).map((r) => ({
-      id: r.id,
-      role: r.role as "user" | "assistant" | "system",
-      parts: r.parts as UIMessage["parts"],
-    })) satisfies UIMessage[];
+    return JSON.stringify(rows ?? []);
   });
 
 export const listLinks = createServerFn({ method: "GET" })
