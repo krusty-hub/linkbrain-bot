@@ -97,11 +97,10 @@ function ChatInner({ threadId, initialMessages }: { threadId: string; initialMes
       new DefaultChatTransport({
         api: "/api/chat",
         body: { threadId },
-        headers: async () => {
+        headers: async (): Promise<Record<string, string>> => {
           const { data } = await supabase.auth.getSession();
-          return data.session?.access_token
-            ? { Authorization: `Bearer ${data.session.access_token}` }
-            : {};
+          const token = data.session?.access_token;
+          return token ? { Authorization: `Bearer ${token}` } : {};
         },
       }),
     [threadId],
@@ -137,7 +136,7 @@ function ChatInner({ threadId, initialMessages }: { threadId: string; initialMes
           )}
           {messages.map((m) => (
             <Message key={m.id} from={m.role}>
-              <MessageContent variant={m.role === "user" ? "contained" : "flat"}>
+              <MessageContent>
                 {m.parts.map((part, i) => {
                   if (part.type === "text") {
                     return <MessageResponse key={i}>{part.text}</MessageResponse>;
