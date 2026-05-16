@@ -72,14 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Linkbrain bot" },
+      { name: "description", content: "LinkBrain AI is a full-stack conversational chatbot for saving, organizing, and retrieving web links." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Linkbrain bot" },
+      { property: "og:description", content: "LinkBrain AI is a full-stack conversational chatbot for saving, organizing, and retrieving web links." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Linkbrain bot" },
+      { name: "twitter:description", content: "LinkBrain AI is a full-stack conversational chatbot for saving, organizing, and retrieving web links." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/mRY3VEJyh7YozDwLHY04PV3y5nh1/social-images/social-1778891141598-546549.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/mRY3VEJyh7YozDwLHY04PV3y5nh1/social-images/social-1778891141598-546549.webp" },
     ],
     links: [
       {
