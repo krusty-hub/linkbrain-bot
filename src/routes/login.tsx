@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/linkbrain-logo.png";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const Route = createFileRoute("/login")({ component: LoginPage });
 
@@ -29,7 +30,10 @@ function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
+    <main className="min-h-screen flex items-center justify-center px-6 relative">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="hybrid-card max-w-md w-full p-10 text-center">
         <img src={logo} alt="LinkBrain AI" width={72} height={72} className="mx-auto mb-6" />
         <h1 className="text-3xl font-semibold tracking-tight">LinkBrain AI</h1>
